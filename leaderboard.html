@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/leaderboard_icon.png" />
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <link rel='stylesheet' type='text/css' media='screen' href='style.css'>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link href="style.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+
+  <script src='/src/leaderboard.ts'></script>
+  <title>Ranglista</title>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="cim">Ranglista</h1>
+  </div>
+  <nav class="navbar navbar-expand-lg navbar-light" id="navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand nav-link" href="index.html">Főmenü</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="settings.html" role="button" aria-expanded="false">
+              Beállítások
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link disabled" href="leaderboard.html" role="button" aria-expanded="false">
+              Ranglista
+            </a>
+          </li>
+		  <li class="nav-item">
+            <a class="nav-link active" href="questionmaker.html" role="button" aria-expanded="false">
+              Kérdés Készítő
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="about.html">A játékról</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <p></p>
+  <div class="container bg-body text-center">
+	<div class="row align-items-center">
+	  <div class="col">
+	  <h3>Játékmód</h3>
+	  <select class="form-select" id="modeSelect" aria-label="Default select example">
+		<option value="N" selected>Rendes Játék</option>
+		<option value="R">Végtelen</option>
+		<option value="T">Időfutam</option>
+	  </select>
+	  </div>
+	  <div class="col">
+	  <h3>Nehézség</h3>
+	  <select class="form-select" id="diffSelect" aria-label="Default select example">
+		<option value="E">Könnyű</option>
+		<option value="N" selected>Közepes</option>
+		<option value="H">Nehéz</option>
+	  </select>
+	  </div>
+	</div>
+	  <div class="container-fluid">
+		<table class="rank-table">
+		  <thead>
+			<tr>
+			  <th>Rang</th>
+			  <th>Név</th>
+			  <th id="scoretype">Score</th>
+			</tr>
+		  </thead>
+		  <tbody id="scoreTable">
+		  <!-- placeholder leaderboard until the script replaces it-->
+			<tr>
+			  <td>1</td>
+			  <td>John</td>
+			  <td>100</td>
+			</tr>
+			<tr>
+			  <td>2</td>
+			  <td>Jane</td>
+			  <td>90</td>
+			</tr>
+			<tr>
+			  <td>3</td>
+			  <td>Mike</td>
+			  <td>80</td>
+			</tr>
+			<tr>
+			  <td>4</td>
+			  <td>Sarah</td>
+			  <td>70</td>
+			</tr>
+			<tr>
+			  <td>5</td>
+			  <td>David</td>
+			  <td>60</td>
+			</tr>
+		  </tbody>
+		</table>
+		<h1 id="failSafeTitle"></h1>
+	  </div>
+	  <div class="d-flex">
+	  <button id="lastPage" class="btn btn-primary me-auto">&lt;</button>
+	  <button id="nextPage" class="btn btn-primary ms-auto">&gt;</button>
+	  </div>
+  </div>
+
+  <div id="app">
+  </div>
+
+  <script type="module" src="/src/leaderboard.ts"></script>
+</body>
+
+</html>
